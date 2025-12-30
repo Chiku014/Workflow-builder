@@ -1,16 +1,80 @@
-# React + Vite
+# Workflow Builder UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A visual workflow builder built using **React (Vite)** that allows users to create, edit, and manage dynamic workflows with actions, conditions (branches), and end nodes.
 
-Currently, two official plugins are available:
+This project was developed as part of a **Frontend Intern Take-Home Assignment**, focusing on data modeling, component architecture, state management, and user experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🔗 Live Demo
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+👉 https://workflow-builder-khaki.vercel.app/
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠 Tech Stack
+
+- **React** (Functional Components + Hooks)
+- **Vite**
+- **JavaScript**
+- **CSS (No UI libraries used)**
+
+> ❌ No workflow/diagram libraries  
+> ❌ No animation libraries  
+> ✅ Pure React + CSS as required
+
+---
+
+## ✨ Features
+
+### 🧩 Workflow Canvas
+- Starts with a default **Start** node
+- Visual tree-based layout
+- Clear hierarchy between nodes
+
+### 🔀 Node Types
+- **Action Node**
+  - Represents a single step
+  - Allows only one sequential child
+- **Branch (Condition) Node**
+  - Supports **True / False** paths
+  - Independent flows for each branch
+- **End Node**
+  - Terminal node with no children
+
+### ✏️ Editing & Interaction
+- Inline editing of node labels
+- Add nodes dynamically after any valid node
+- Delete nodes with automatic reconnection
+- True / False branch selection for conditions
+
+### 💾 Save Workflow
+- Export the entire workflow as a **JSON file**
+- Downloads directly to the user’s system
+- Can be reused or persisted later
+
+---
+
+## 🧠 Data Modeling
+
+The workflow is represented as a recursive tree structure:
+
+- Each node has:
+  - `id`
+  - `type` (`action | branch | end`)
+  - `label`
+- Action nodes use `children`
+- Branch nodes use `branches.true` and `branches.false`
+
+This structure allows scalable and flexible workflow composition.
+
+---
+
+## 🧪 Running Locally
+
+```bash
+git clone https://github.com/<your-username>/workflow-builder.git
+cd workflow-builder
+npm install
+npm run dev
+
