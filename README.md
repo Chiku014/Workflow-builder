@@ -70,11 +70,22 @@ This structure allows scalable and flexible workflow composition.
 
 ---
 
-## 🧪 Running Locally
+## ⚙️ How It Works
 
-```bash
-git clone https://github.com/<your-username>/workflow-builder.git
-cd workflow-builder
-npm install
-npm run dev
+- The application initializes with a **Start** node as the root of the workflow.
+- Users can add **Action**, **Branch**, or **End** nodes dynamically.
+- Action nodes allow a single sequential flow.
+- Branch nodes split the workflow into **True** and **False** paths.
+- Each node can be edited inline or deleted safely without breaking the flow.
+- The entire workflow is maintained as a recursive JSON structure in state.
+- Clicking **Save Workflow** exports the workflow as a downloadable JSON file.
+
+## 🧠 Design Decisions & Assumptions
+
+- The workflow is modeled as a recursive tree structure for scalability.
+- Branch nodes explicitly separate **True** and **False** paths for clarity.
+- No third-party UI or workflow libraries were used, as per requirements.
+- Layout prioritizes readability over auto-positioning or drag-and-drop.
+- Saving the workflow exports JSON for easy future persistence or backend integration.
+
 
